@@ -41,9 +41,16 @@ def get_whatsapp_number() -> str:
 def catalogue_page(request: Request, db: Session = Depends(get_db)):
     products = db.query(Product).order_by(Product.created_at.desc()).all()
     brands = sorted({p.brand for p in products})
+    product_list = [ProductOut.from_orm(p) for p in products]
+    products_json = [p.to_dict() for p in product_list]
     return templates.TemplateResponse(
         "index.html",
-        {"request": request, "products": [ProductOut.from_orm(p) for p in products], "brands": brands},
+        {
+            "request": request,
+            "products": product_list,
+            "products_json": products_json,
+            "brands": brands,
+        },
     )
 
 

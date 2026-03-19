@@ -110,19 +110,42 @@
 
   function setWhatsAppLinks() {
     var num = whatsappNumber.replace(/\D/g, "");
-    if (!num) return;
+    var links = document.querySelectorAll("#whatsapp-link, #whatsapp-link-drawer");
+    if (!num) {
+      links.forEach(function (a) {
+        a.href = "#";
+        a.removeAttribute("target");
+        a.dataset.noNumber = "1";
+      });
+      return;
+    }
     var base = "https://wa.me/" + num;
     var msg = buildWhatsAppMessage();
     var href = msg ? base + "?text=" + msg : base;
-    document.querySelectorAll("#whatsapp-link, #whatsapp-link-drawer").forEach(function (a) {
+    links.forEach(function (a) {
       a.href = href;
       a.target = "_blank";
       a.rel = "noopener";
+      a.removeAttribute("data-no-number");
     });
   }
 
   function updateWhatsAppHref() {
     setWhatsAppLinks();
+  }
+
+  function handleWhatsAppClick(e) {
+    var num = whatsappNumber.replace(/\D/g, "");
+    if (!num) {
+      e.preventDefault();
+      alert("WhatsApp number is not configured. Please contact the shop for orders.");
+      return;
+    }
+    if (getCart().length === 0) {
+      e.preventDefault();
+      alert("Your cart is empty. Add some products first.");
+      return;
+    }
   }
 
   document.getElementById("cart-toggle") && document.getElementById("cart-toggle").addEventListener("click", function () {
@@ -131,6 +154,10 @@
   });
   document.getElementById("cart-close") && document.getElementById("cart-close").addEventListener("click", closeDrawer);
   document.getElementById("cart-backdrop") && document.getElementById("cart-backdrop").addEventListener("click", closeDrawer);
+
+  document.querySelectorAll("#whatsapp-link, #whatsapp-link-drawer").forEach(function (a) {
+    a.addEventListener("click", handleWhatsAppClick);
+  });
 
   document.querySelectorAll(".btn-add").forEach(function (btn) {
     btn.addEventListener("click", function () {

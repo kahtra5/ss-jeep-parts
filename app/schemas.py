@@ -39,3 +39,14 @@ class ProductOut:
             description=row.description,
             created_at=row.created_at,
         )
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "name": self.name,
+            "brand": self.brand,
+            "price": self.price,
+            "image_url": self.image_url,
+            "description": self.description,
+            "created_at": self.created_at,
+        }
