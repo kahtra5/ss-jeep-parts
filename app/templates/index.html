@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalogue</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="header">
+    <h1>Catalogue</h1>
+  </header>
+
+  <main class="main">
+    <div class="controls">
+      <input type="search" id="search" placeholder="Search products..." class="search" aria-label="Search products">
+      <select id="brand-filter" class="brand-filter" aria-label="Filter by brand">
+        <option value="">All brands</option>
+        {% for b in brands %}
+        <option value="{{ b }}">{{ b }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div id="product-list" class="product-grid">
+      {% for p in products %}
+      <article class="product-card" data-product-id="{{ p.id }}" data-name="{{ p.name }}" data-brand="{{ p.brand }}" data-price="{{ p.price }}">
+        <div class="product-image">
+          {% if p.image_url %}
+          <img src="/{{ p.image_url }}" alt="{{ p.name }}">
+          {% else %}
+          <div class="no-image">No image</div>
+          {% endif %}
+        </div>
+        <div class="product-info">
+          <h2 class="product-name">{{ p.name }}</h2>
+          <p class="product-brand">{{ p.brand }}</p>
+          <p class="product-price">₹ {{ "%.2f"|format(p.price) }}</p>
+          <button type="button" class="btn-add" data-id="{{ p.id }}" data-name="{{ p.name }}" data-price="{{ p.price }}">Add to cart</button>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <p id="no-results" class="no-results" hidden>No products match your search.</p>
+  </main>
+
+  <div class="cart-bar" id="cart-bar">
+    <button type="button" class="cart-toggle" id="cart-toggle" aria-label="Open cart">
+      <span class="cart-count" id="cart-count">0</span> items · View cart
+    </button>
+    <a href="#" id="whatsapp-link" class="btn-whatsapp" aria-label="Checkout via WhatsApp">WhatsApp order</a>
+  </div>
+
+  <div class="cart-drawer" id="cart-drawer" hidden aria-hidden="true">
+    <div class="cart-drawer-backdrop" id="cart-backdrop"></div>
+    <div class="cart-drawer-panel">
+      <div class="cart-drawer-header">
+        <h2>Your cart</h2>
+        <button type="button" class="cart-close" id="cart-close" aria-label="Close cart">&times;</button>
+      </div>
+      <ul class="cart-items" id="cart-items"></ul>
+      <p class="cart-total">Total: ₹ <span id="cart-total">0.00</span></p>
+      <a href="#" id="whatsapp-link-drawer" class="btn-whatsapp">Send via WhatsApp</a>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+  <script>
+    window.CATALOGUE_DATA = {{ products | tojson }};
+    window.BRANDS = {{ brands | tojson }};
+  </script>
+</body>
+</html>

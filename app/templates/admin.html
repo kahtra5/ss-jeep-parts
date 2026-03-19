@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add product</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="admin-page">
+  <header class="header">
+    <a href="/">← Catalogue</a>
+    <h1>Add product</h1>
+  </header>
+
+  {% if added %}
+  <p class="success-msg">Product added. <a href="/admin">Add another</a></p>
+  {% endif %}
+
+  <main class="admin-main">
+    <form action="/admin/products" method="post" enctype="multipart/form-data" class="admin-form">
+      <label for="name">Product name</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="brand">Brand</label>
+      <input type="text" id="brand" name="brand" list="brand-list" required placeholder="Type or select">
+      <datalist id="brand-list">
+        {% for b in brands %}
+        <option value="{{ b }}">
+        {% endfor %}
+      </datalist>
+
+      <label for="price">Price (₹)</label>
+      <input type="text" id="price" name="price" required inputmode="decimal" placeholder="0.00">
+
+      <label for="image">Image</label>
+      <input type="file" id="image" name="image" accept="image/jpeg,image/png,image/gif,image/webp">
+
+      <label for="description">Description (optional)</label>
+      <textarea id="description" name="description" rows="3"></textarea>
+
+      <button type="submit" class="btn-submit">Save product</button>
+    </form>
+  </main>
+</body>
+</html>
